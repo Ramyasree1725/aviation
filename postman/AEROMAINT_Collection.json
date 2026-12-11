@@ -1,0 +1,27 @@
+{
+  "info": {
+    "name": "AeroMaintain Enterprise AMMS API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8099/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth Login Super Admin",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"email\":\"superadmin@aeromaintain.demo\",\"password\":\"Aero@1234\"}" }
+      }
+    },
+    { "name": "2. Dashboard KPIs", "request": { "method": "GET", "url": "{{baseUrl}}/reports/dashboard", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "3. Aircraft Fleet", "request": { "method": "GET", "url": "{{baseUrl}}/aircraft", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "4. Work Orders", "request": { "method": "GET", "url": "{{baseUrl}}/work-orders", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "5. Spare Parts Inventory", "request": { "method": "GET", "url": "{{baseUrl}}/inventory", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "6. Quality & Audits", "request": { "method": "GET", "url": "{{baseUrl}}/quality/audits", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "7. Audit Logs", "request": { "method": "GET", "url": "{{baseUrl}}/audit-logs", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } }
+  ]
+}

@@ -1,0 +1,47 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: aeromaintain-mysql
+    environment:
+      MYSQL_DATABASE: aeromaintain_amms
+      MYSQL_USER: aero_user
+      MYSQL_PASSWORD: aero_dev_password
+      MYSQL_ROOT_PASSWORD: aero_root_password
+    ports:
+      - "3309:3306"
+    volumes:
+      - aero_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: aeromaintain-backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql
+      SERVER_PORT: 8099
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/aeromaintain_amms?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: aero_user
+      SPRING_DATASOURCE_PASSWORD: aero_dev_password
+      JWT_SECRET: ${JWT_SECRET:-AeroMaintainEnterpriseSecretKey2026ForHS512SigningMustBeAtLeast64BytesLong!}
+    ports:
+      - "8099:8099"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: aeromaintain-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5187:80"
+
+volumes:
+  aero_mysql_data:

@@ -1,0 +1,13 @@
+package com.aeromaintain.enums;
+
+public enum RoleType {
+    SUPER_ADMIN,
+    MAINTENANCE_MANAGER,
+    AIRCRAFT_ENGINEER,
+    QUALITY_MANAGER,
+    INVENTORY_MANAGER,
+    PROCUREMENT_MANAGER,
+    TECHNICIAN,
+    FINANCE_MANAGER,
+    AUDITOR
+}

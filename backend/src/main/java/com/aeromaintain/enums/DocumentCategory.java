@@ -1,0 +1,13 @@
+package com.aeromaintain.enums;
+
+public enum DocumentCategory {
+    AIRCRAFT_RECORD,
+    COMPONENT_RECORD,
+    WORK_ORDER_DOC,
+    INSPECTION_REPORT,
+    QUALIFICATION_DOC,
+    TRAINING_CERTIFICATE,
+    SUPPLIER_DOC,
+    QUALITY_DOC,
+    COMPLIANCE_RECORD
+}
